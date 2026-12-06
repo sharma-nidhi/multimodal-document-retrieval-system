@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (processed/cached, not version-controlled)
+data/raw/documents/*/   # Keep structure, ignore PDFs/PPTs
+data/processed/*/       # Ignore cached chunks/embeddings
+data/monitoring/        # Ignore runtime logs
+
+# Exceptions: Keep these tracked
+!data/raw/documents/cybersecurity/.gitkeep
+!data/processed/cybersecurity/.gitkeep
+!data/evaluation/cybersecurity/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+.tmp/
+*.bak
+*~

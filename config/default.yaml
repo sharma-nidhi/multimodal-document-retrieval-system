@@ -1,0 +1,38 @@
+# Settings shared by every domain.
+# Input and output locations are fixed in src/utils/pipeline_paths.py, not set here.
+
+# Active domain: selects config/[domain]/ (prompts.yaml, guardrails.yaml, ontology.json)
+# and data/[domain]/
+domain: "cbse"
+
+ingestion:
+  min_chunk_length: 50            # Chunks shorter than this many characters are dropped
+
+embeddings:
+  model: "auto"                   # "auto" (Ollama -> FastText -> TF-IDF), "nomic-embed-text", "fasttext" or "tfidf"
+
+retrieval:
+  top_k: 5                        # Chunks returned when the caller gives no top_k
+  method: "hybrid"                # "hybrid", "dense" or "sparse"
+
+prompting:
+  model_name: "qwen2.5:0.5b"      # Ollama model that generates answers
+  temperature: 0.0
+  seed: 42
+
+# multiturn_memory_pipeline
+memory:
+  max_turns: 4                    # Turns kept in short-term memory; older ones leave only their topics
+  history_turns: 2                # Recent turns shown to the model with a follow-up question
+  max_answer_chars: 300           # Answer length kept per turn in memory and in the history
+
+evaluation:
+  dev_split_ratio: 0.2            # prompt_optimization_pipeline: share of questions used to tune the prompt
+  heldout_split_ratio: 0.2        # prompt_optimization_pipeline: share kept back for the final check
+  judge_model: "mistral"          # Ollama model that scores answers (ablation and optimization); also the critic
+
+# nonfunctional_guardrails_pipeline
+nfr:
+  consistency_runs: 5             # Runs per question for the consistency check
+  p95_latency_threshold: 90       # Seconds
+  guardrail_overhead_threshold: 6 # Seconds
